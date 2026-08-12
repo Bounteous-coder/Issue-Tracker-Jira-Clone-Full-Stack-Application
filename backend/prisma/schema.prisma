@@ -1,5 +1,11 @@
 // Shared contract — DO NOT redesign without updating API_CONTRACT.md in the same PR.
 // Owned by the db-auth lane. Other lanes should treat field names/enums here as fixed.
+//
+// db-auth lane note: field names, relations, and enums are unchanged from the fixed
+// contract. Only additional @@index directives were added below to support the query
+// patterns implied by API_CONTRACT.md (project-scoped issue listing/sorting, label
+// lookups, per-user activity/comment queries). Defaults were already present and
+// match the contract (Issue.status = TODO, Issue.priority = MEDIUM).
 
 generator client {
   provider = "prisma-client-js"
@@ -72,6 +78,7 @@ model ProjectMember {
 
   @@unique([userId, projectId])
   @@index([projectId])
+  @@index([userId])
 }
 
 model Issue {
@@ -96,8 +103,11 @@ model Issue {
 
   @@index([projectId])
   @@index([assigneeId])
+  @@index([reporterId])
   @@index([status])
   @@index([priority])
+  @@index([projectId, createdAt])
+  @@index([projectId, updatedAt])
 }
 
 model Comment {
@@ -112,6 +122,7 @@ model Comment {
   author User  @relation(fields: [authorId], references: [id], onDelete: Cascade)
 
   @@index([issueId])
+  @@index([authorId])
 }
 
 model Label {
@@ -135,6 +146,7 @@ model IssueLabel {
   label Label @relation(fields: [labelId], references: [id], onDelete: Cascade)
 
   @@id([issueId, labelId])
+  @@index([labelId])
 }
 
 model Activity {
@@ -149,4 +161,6 @@ model Activity {
   user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([issueId])
+  @@index([userId])
+  @@index([createdAt])
 }
