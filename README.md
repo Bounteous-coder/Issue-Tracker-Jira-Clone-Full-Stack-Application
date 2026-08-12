@@ -9,8 +9,8 @@ role-based authorization.
 
 ## Live Demo
 
-- **App:** https://projectflow-frontend-five.vercel.app
-- **API:** https://backend-production-92ec.up.railway.app
+- **App:** https://projectflow-tracker.vercel.app
+- **API:** https://projectflow-api.up.railway.app
 - **Demo login:** `numansalahuddin@yahoo.com` / `Password123!` (or
   `alice@projectflow.dev`, `bob@projectflow.dev`, etc. — see
   `backend/prisma/seed.js` for the full seeded roster; every seeded user
