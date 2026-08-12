@@ -9,6 +9,4 @@ tests
 jest.config.js
 .git
 .gitignore
-.dockerignore
-Dockerfile
 *.md
