@@ -7,6 +7,17 @@ recorded to an activity feed. It's built as a React single-page app backed by
 an Express/PostgreSQL API with JWT authentication and per-project
 role-based authorization.
 
+## Live Demo
+
+- **App:** https://projectflow-frontend-five.vercel.app
+- **API:** https://backend-production-92ec.up.railway.app
+- **Demo login:** `numansalahuddin@yahoo.com` / `Password123!` (or
+  `alice@projectflow.dev`, `bob@projectflow.dev`, etc. — see
+  `backend/prisma/seed.js` for the full seeded roster; every seeded user
+  shares the same password)
+
+Frontend is deployed on Vercel, the API + PostgreSQL on Railway.
+
 ## Features
 
 - **Auth** — email/password registration and login, JWT bearer tokens,
