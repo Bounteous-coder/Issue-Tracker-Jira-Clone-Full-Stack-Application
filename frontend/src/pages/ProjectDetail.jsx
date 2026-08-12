@@ -8,6 +8,7 @@ import { useAuth } from '../hooks/useAuth.js';
 import FilterBar from '../components/FilterBar.jsx';
 import IssueCard from '../components/IssueCard.jsx';
 import IssueForm from '../components/IssueForm.jsx';
+import MemberManagement from '../components/MemberManagement.jsx';
 import Pagination from '../components/Pagination.jsx';
 import RoleGate from '../components/RoleGate.jsx';
 import { ISSUE_STATUSES, STATUS_LABELS, PROJECT_MANAGE_ROLES } from '../utils/constants.js';
@@ -123,6 +124,15 @@ export default function ProjectDetail() {
             New issue
           </button>
         </div>
+      </div>
+
+      <div style={{ marginBottom: 'var(--space-5)' }}>
+        <MemberManagement
+          projectId={id}
+          members={members}
+          myProjectRole={myProjectRole}
+          onChanged={loadProject}
+        />
       </div>
 
       <FilterBar filters={filters} onChange={updateFilters} onReset={resetFilters} members={members} labels={labels} />
