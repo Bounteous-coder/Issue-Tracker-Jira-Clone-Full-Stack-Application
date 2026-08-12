@@ -11,7 +11,7 @@ This folder owns the Prisma schema, migrations, and demo seed data for the
    ```
 2. A `backend/.env` file (copy `.env.example` from the repo root) with at least:
    ```
-   DATABASE_URL=postgresql://projectflow:projectflow@localhost:5432/projectflow
+   DATABASE_URL=postgresql://projectflow:projectflow@localhost:5442/projectflow
    JWT_SECRET=change-me-in-production
    JWT_EXPIRES_IN=1d
    ```
