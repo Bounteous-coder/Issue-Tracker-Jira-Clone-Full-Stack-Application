@@ -84,6 +84,21 @@ Paginated.
 ### `GET /api/issues/:id/activity`
 Issue history feed, newest first.
 
+## Labels
+
+### `GET /api/projects/:projectId/labels`
+Must be a project member. Returns `{ data: Label[] }`, alphabetical by name.
+
+### `POST /api/projects/:projectId/labels`
+Body: `{ name, color? }`. Must be a project member. `color` defaults to `#999999`
+if omitted; when provided must be a `#RRGGBB` hex string. 409 on a duplicate
+`name` within the project (`@@unique([projectId, name])`).
+
+### `DELETE /api/projects/:projectId/labels/:id`
+Requires ADMIN/PROJECT_MANAGER project role (same as project update/delete —
+deleting a label is a shared, destructive change since it detaches from every
+issue that references it).
+
 ## Dashboard
 
 ### `GET /api/dashboard`
