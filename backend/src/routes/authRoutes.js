@@ -2,12 +2,16 @@ const express = require('express');
 const { body } = require('express-validator');
 const authController = require('../controllers/authController');
 const { authenticate } = require('../middleware/auth');
+const { authLimiter } = require('../middleware/rateLimiter');
 
 const router = express.Router();
 
 // POST /api/auth/register  Body: { email, password, name } -> 201 { user, token }
+// Rate limited (10 req/15min per IP) to blunt automated account-creation /
+// credential-stuffing abuse.
 router.post(
   '/register',
+  authLimiter,
   [
     body('email')
       .isEmail()
@@ -22,8 +26,10 @@ router.post(
 );
 
 // POST /api/auth/login  Body: { email, password } -> 200 { user, token }
+// Rate limited (10 req/15min per IP) to blunt brute-force login attempts.
 router.post(
   '/login',
+  authLimiter,
   [
     body('email')
       .isEmail()

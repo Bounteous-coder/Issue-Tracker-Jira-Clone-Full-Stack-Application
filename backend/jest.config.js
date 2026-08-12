@@ -11,7 +11,12 @@
 module.exports = {
   testEnvironment: "node",
   rootDir: __dirname,
-  testMatch: ["<rootDir>/tests/**/*.test.js"],
+  // Intentionally not prefixed with `<rootDir>`: on Windows, when the repo
+  // path contains a space (e.g. "Issue Tracker"), jest's <rootDir> glob
+  // substitution combined with micromatch mis-escapes the space and the
+  // pattern matches zero files. A root-relative glob avoids the absolute
+  // path entirely and works identically on all platforms.
+  testMatch: ["**/tests/**/*.test.js"],
   setupFilesAfterEnv: ["<rootDir>/tests/setup.js"],
   testTimeout: 15000,
   // jest --runInBand (see package.json "test" script) runs test files
