@@ -1,0 +1,14 @@
+{
+  "name": "projectflow",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "test:backend": "npm test --workspace backend",
+    "build:frontend": "npm run build --workspace frontend"
+  }
+}
