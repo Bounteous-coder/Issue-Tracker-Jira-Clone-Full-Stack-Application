@@ -72,4 +72,30 @@ async function me(req, res, next) {
   }
 }
 
-module.exports = { register, login, logout, me };
+const FORGOT_PASSWORD_MESSAGE =
+  'If an account exists for that email, a password reset link has been sent.';
+
+// POST /api/auth/forgot-password
+async function forgotPassword(req, res, next) {
+  if (sendValidationErrors(req, res)) return;
+  try {
+    await authService.requestPasswordReset(req.body.email);
+    res.status(200).json({ message: FORGOT_PASSWORD_MESSAGE });
+  } catch (err) {
+    handleError(err, res, next);
+  }
+}
+
+// POST /api/auth/reset-password
+async function resetPassword(req, res, next) {
+  if (sendValidationErrors(req, res)) return;
+  try {
+    const { token, password } = req.body;
+    await authService.resetPassword({ token, password });
+    res.status(200).json({ message: 'Your password has been reset. You can now log in.' });
+  } catch (err) {
+    handleError(err, res, next);
+  }
+}
+
+module.exports = { register, login, logout, me, forgotPassword, resetPassword };

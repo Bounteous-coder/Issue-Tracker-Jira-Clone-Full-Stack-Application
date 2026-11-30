@@ -69,6 +69,7 @@ const prisma = new PrismaClient();
 // ... CASCADE below makes the exact order irrelevant, but keeping it
 // leaf-to-root documents the dependency graph from schema.prisma.
 const TABLES = [
+  "PasswordResetToken",
   "Activity",
   "IssueLabel",
   "Comment",

@@ -12,6 +12,7 @@ export default function Login() {
   const [submitting, setSubmitting] = useState(false);
 
   const redirectTo = location.state?.from?.pathname || '/dashboard';
+  const notice = location.state?.notice;
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -36,6 +37,7 @@ export default function Login() {
         </div>
         <h1 style={{ textAlign: 'center' }}>Log in</h1>
         <form onSubmit={handleSubmit} className="stack">
+          {notice && !error && <div className="form-success-banner">{notice}</div>}
           {error && <div className="form-error-banner">{error}</div>}
           <div className="field">
             <label htmlFor="login-email">Email</label>
@@ -49,7 +51,12 @@ export default function Login() {
             />
           </div>
           <div className="field">
-            <label htmlFor="login-password">Password</label>
+            <div className="field-label-row">
+              <label htmlFor="login-password">Password</label>
+              <Link to="/forgot-password" className="field-label-link">
+                Forgot password?
+              </Link>
+            </div>
             <input
               id="login-password"
               type="password"

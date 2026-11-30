@@ -622,6 +622,35 @@
   font-size: 18px;
 }
 
+.auth-intro {
+  text-align: center;
+  margin: 0 0 var(--space-5);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.form-success-banner {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+  font-size: 13px;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.field-label-link {
+  font-size: 12px;
+  font-weight: 500;
+}
+
 .auth-switch {
   text-align: center;
   margin-top: var(--space-4);

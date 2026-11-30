@@ -33,6 +33,18 @@ Client-side token discard; 200 `{ success: true }` (stateless JWT, no server ses
 ### `GET /api/auth/me`
 Auth required → 200 `{ id, email, name, role }`
 
+### `POST /api/auth/forgot-password`
+Body: `{ email }` → 200 `{ message }`. Always the same message whether or not the email
+is registered (no account enumeration). If it is, emails a single-use link to
+`${FRONTEND_URL}/reset-password?token=<token>`, valid for 1 hour; requesting a new link
+invalidates older ones. Rate limited to 5 req/15min per IP (shared with reset-password).
+
+### `POST /api/auth/reset-password`
+Body: `{ token, password }` (password min 8 chars) → 200 `{ message }`.
+400 `INVALID_RESET_TOKEN` if the token is unknown, already used, or expired.
+Tokens are stored as SHA-256 hashes in `PasswordResetToken` (additive table, cascades
+on user delete). Already-issued JWTs stay valid until they expire.
+
 ## Projects
 
 ### `GET /api/projects`
@@ -122,3 +134,5 @@ per resource), `context/` (auth state), `routes/` (protected route wrapper).
 ## Env vars (see `.env.example`)
 
 `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `PORT`, `FRONTEND_URL`.
+Optional, for password reset emails: `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`,
+`SMTP_PASS`, `MAIL_FROM`. Without `SMTP_HOST`, emails are printed to the backend console.

@@ -41,4 +41,17 @@ const apiLimiter = rateLimit({
   message: rateLimitedResponse('Too many requests from this IP, please try again later'),
 });
 
-module.exports = { authLimiter, apiLimiter };
+/**
+ * Forgot/reset password: each forgot-password call can send an email, so it
+ * gets its own tighter budget. 5 requests / 15 minutes per IP.
+ */
+const passwordResetLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: skipInTest,
+  message: rateLimitedResponse('Too many password reset attempts, please try again later'),
+});
+
+module.exports = { authLimiter, apiLimiter, passwordResetLimiter };
